@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satellite Image Classification | PyTorch MobileNetV2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-top">
+                <span class="eyebrow">PyTorch MobileNetV2 &bull; EuroSAT RGB</span>
+                <span id="model-status-badge" class="status-badge status-checking" aria-live="polite">
+                    Checking model status...
+                </span>
+            </div>
+            <h1>Satellite Image Classification</h1>
+            <p class="hero-subtitle">
+                Upload an RGB satellite image (JPG, JPEG, or PNG) to classify land-use and land-cover across 10 EuroSAT categories.
+            </p>
+        </header>
+
+        <main class="workspace-grid">
+            <section class="card upload-card" aria-label="Satellite image upload and preview">
+                <div class="card-header">
+                    <h2>1. Upload Satellite Image</h2>
+                    <span class="badge-muted">JPG, JPEG, PNG &bull; Max 16 MB</span>
+                </div>
+
+                <form id="upload-form" novalidate>
+                    <label id="drop-zone" class="drop-zone" for="image-input">
+                        <input
+                            type="file"
+                            id="image-input"
+                            name="file"
+                            accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                            class="visually-hidden"
+                        >
+                        <div class="drop-zone-icon" aria-hidden="true">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17 8 12 3 7 8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <p class="drop-zone-title">Drop your satellite image here, or <span class="browse-link">browse files</span></p>
+                        <p class="drop-zone-hint">Supports `.jpg`, `.jpeg`, and `.png` imagery</p>
+                    </label>
+
+                    <div id="file-meta" class="file-meta hidden">
+                        <span id="file-name" class="file-name"></span>
+                        <span id="file-size" class="file-size"></span>
+                    </div>
+
+                    <div id="preview-container" class="preview-container hidden">
+                        <div class="preview-frame">
+                            <img id="image-preview" src="" alt="Selected satellite image preview">
+                        </div>
+                    </div>
+
+                    <div id="error-alert" class="alert alert-error hidden" role="alert"></div>
+
+                    <div class="actions">
+                        <button type="submit" id="predict-btn" class="btn btn-primary" disabled>
+                            Predict
+                        </button>
+                        <button type="button" id="clear-btn" class="btn btn-secondary" disabled>
+                            Clear
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card result-card" aria-label="Classification results" aria-live="polite">
+                <div class="card-header">
+                    <h2>2. Classification Result</h2>
+                    <span id="prediction-model-tag" class="badge-muted hidden"></span>
+                </div>
+
+                <div id="result-empty" class="result-empty">
+                    <p>Select a satellite image and click <strong>Predict</strong> to view the predicted EuroSAT class and top-3 confidence scores.</p>
+                </div>
+
+                <div id="loading-indicator" class="loading-indicator hidden" role="status">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <div>
+                        <p class="loading-title">Running inference...</p>
+                        <p class="loading-subtitle">Preprocessing image (224&times;224) and evaluating with MobileNetV2</p>
+                    </div>
+                </div>
+
+                <div id="result-content" class="result-content hidden">
+                    <div class="primary-prediction">
+                        <span class="prediction-label">Predicted Class</span>
+                        <div class="prediction-row">
+                            <strong id="predicted-class" class="predicted-class"></strong>
+                            <span id="predicted-confidence" class="confidence-pill"></span>
+                        </div>
+                        <div class="confidence-track" aria-hidden="true">
+                            <div id="primary-confidence-bar" class="confidence-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="top-predictions-block">
+                        <h3>Top 3 Predictions</h3>
+                        <ul id="top-predictions-list" class="top-predictions-list"></ul>
+                    </div>
+
+                    <p id="prediction-meta" class="prediction-meta"></p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer-classes">
+            <span class="footer-label">Supported EuroSAT Classes:</span>
+            <div class="class-chips">
+                <span>AnnualCrop</span>
+                <span>Forest</span>
+                <span>HerbaceousVegetation</span>
+                <span>Highway</span>
+                <span>Industrial</span>
+                <span>Pasture</span>
+                <span>PermanentCrop</span>
+                <span>Residential</span>
+                <span>River</span>
+                <span>SeaLake</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
