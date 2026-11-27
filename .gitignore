@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables & secrets
+.env
+.env.*
+
+# Dataset, uploaded files, and trained model binaries
+dataset/*
+uploads/*
+model/*.pt
+model/*.pth
+model/*.h5
+model/*.keras
+model/*.pb
+model/*.pkl
+model/*.onnx
+
+# Jupyter / Logs
+.ipynb_checkpoints/
+*.log
+logs/
+
+# IDEs & OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
